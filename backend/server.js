@@ -21,12 +21,14 @@ app.get('/', (req, res) => {
     res.send('Hello World!')
 })
 
-app.post('/todos', async(req, res) => {
-    //console.log(req.body)
-    // res.send(req.body)
+app.get('/todos', async(req, res) => {
+    const todos = await todoCollection.find().toArray()
+    res.json(todos)
+})
 
+app.post('/todos', async(req, res) => {
     const newTodo = req.body.todo
-    const result = await todoCollection.insertOne({ todo: newTodo })
+    const result = await todoCollection.insertOne({ name: newTodo })
 
     console.log(result)
 

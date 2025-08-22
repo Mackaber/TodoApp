@@ -1,13 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import NewTodo from './components/NewTodo'
 import Todos from './components/Todos'
-import { sendTodo } from './services/todos'
+import { sendTodo, getTodos } from './services/todos'
 
 
 function App() {
   const [todo, setTodo] = useState('')
   const [todos, setTodos] = useState([])
+
+  useEffect(() => {
+    async function fetchData() {
+      const response = await getTodos()
+      setTodos(response)
+    }
+    fetchData()
+  }, [])
 
   const addTodo = async () => {
     const response = await sendTodo( todo )
