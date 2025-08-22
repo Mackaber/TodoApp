@@ -1,8 +1,8 @@
 export default function Todos({ todos }) {
     return (
         <ul>
-            {todos.map((todo, index) => (
-                <li key={index}>{todo}</li>
+            {todos.map(({_id, name}) => (
+                <li key={_id}>{name}</li>
             ))}
         </ul>
     )

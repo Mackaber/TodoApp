@@ -4,20 +4,15 @@ import NewTodo from './components/NewTodo'
 import Todos from './components/Todos'
 import { sendTodo } from './services/todos'
 
-const hardcoded_todos = [
-  "todo 1",
-  "todo 2",
-  "todo 3"
-]
 
 function App() {
   const [todo, setTodo] = useState('')
-  const [todos, setTodos] = useState(hardcoded_todos)
+  const [todos, setTodos] = useState([])
 
   const addTodo = async () => {
     const response = await sendTodo( todo )
     console.log(response)
-    setTodos([...todos, response.todo])
+    setTodos([...todos, response])
     setTodo('')
   }
 

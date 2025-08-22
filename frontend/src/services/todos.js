@@ -13,5 +13,6 @@ export async function sendTodo(todo) {
         },
         body: JSON.stringify({ todo })
     })
-    return await response.json()
+    const newTodo = await response.json()
+    return newTodo
 }
